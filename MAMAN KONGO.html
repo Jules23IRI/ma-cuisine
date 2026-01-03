@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les 25 Plats de Maman Kongo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fdfaf6;
+        }
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1547592166-23ac45744acd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1351&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .category-pill.active {
+            background-color: #d97706;
+            color: white;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d97706;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero-gradient h-[60vh] flex items-center justify-center text-center text-white p-6">
+        <div class="max-w-3xl">
+            <h1 class="serif text-5xl md:text-7xl mb-4">Maman Kongo</h1>
+            <p class="text-xl md:text-2xl font-light italic opacity-90">Recettes de Famille, Secrets de Vie et Saveurs du Terroir</p>
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <a href="#recettes" class="bg-amber-600 hover:bg-amber-700 text-white px-8 py-3 rounded-full font-bold transition">Découvrir les Recettes</a>
+                <button onclick="openPayment()" class="bg-white text-amber-900 hover:bg-amber-50 px-8 py-3 rounded-full font-bold transition shadow-lg">Acheter le Livre (4000 FCFA)</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section Préface -->
+    <section class="max-w-4xl mx-auto py-16 px-6 text-center">
+        <div class="mb-6">
+            <i class="fa-solid fa-quote-left text-amber-600 text-4xl"></i>
+        </div>
+        <p class="text-gray-700 text-xl italic leading-relaxed">
+            "Mes enfants, cuisiner n'est pas une corvée, c'est un acte d'amour. Un foyer où l'on sent l'odeur du laurier, du gingembre et de l'huile de palme est un foyer béni. J'ai rassemblé ici mes 25 secrets pour que vous puissiez nourrir vos familles avec la même joie que moi."
+        </p>
+        <div class="mt-8 flex items-center justify-center gap-4">
+            <div class="h-[1px] w-12 bg-amber-600"></div>
+            <p class="font-bold text-amber-800 text-lg">Maman Kongo</p>
+            <div class="h-[1px] w-12 bg-amber-600"></div>
+        </div>
+    </section>
+
+    <!-- Filtres de Catégories -->
+    <div id="recettes" class="sticky top-0 bg-white shadow-md z-10 py-4 overflow-x-auto whitespace-nowrap px-6 border-b">
+        <div class="max-w-7xl mx-auto flex gap-2">
+            <button onclick="filterRecipes('all', this)" class="category-pill active border border-amber-600 px-6 py-2 rounded-full font-medium transition">Tous les Plats</button>
+            <button onclick="filterRecipes('classique', this)" class="category-pill border border-amber-600 px-6 py-2 rounded-full font-medium transition text-amber-800">Grands Classiques</button>
+            <button onclick="filterRecipes('legume', this)" class="category-pill border border-amber-600 px-6 py-2 rounded-full font-medium transition text-amber-800">Légumes & Force</button>
+            <button onclick="filterRecipes('boisson', this)" class="category-pill border border-amber-600 px-6 py-2 rounded-full font-medium transition text-amber-800">Boissons & Douceurs</button>
+        </div>
+    </div>
+
+    <!-- Grille des Recettes -->
+    <main class="max-w-7xl mx-auto py-12 px-6">
+        <div id="recipe-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Injecté par JavaScript -->
+        </div>
+    </main>
+
+    <!-- Section Appel à l'action finale -->
+    <footer class="bg-amber-900 text-white py-20 px-6 text-center">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="serif text-4xl mb-6">Prêt à régaler votre famille ?</h2>
+            <p class="mb-10 text-amber-100 text-lg font-light leading-relaxed">
+                Obtenez le livre complet en version PDF haute qualité avec les 25 recettes détaillées, les astuces de cuisson de Maman Kongo et les conseils de conservation.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-6">
+                <button onclick="openPayment()" class="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white px-10 py-5 rounded-xl font-bold flex items-center justify-center transition shadow-xl hover:scale-105">
+                    <i class="fa-brands fa-whatsapp mr-3 text-2xl"></i> Commander sur WhatsApp
+                </button>
+                <div class="text-2xl font-bold text-amber-400">
+                    4000 FCFA
+                </div>
+            </div>
+            <p class="mt-16 text-sm text-amber-400 opacity-60">© 2024 La Cuisine de Maman Kongo. Créé avec amour pour le terroir.</p>
+        </div>
+    </footer>
+
+    <!-- Modal Détails de Recette -->
+    <div id="recipe-modal" class="fixed inset-0 bg-black/80 hidden z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[85vh] overflow-y-auto shadow-2xl relative">
+            <button onclick="closeModal()" class="sticky top-4 float-right mr-6 mt-2 bg-white rounded-full w-10 h-10 shadow-lg text-gray-800 flex items-center justify-center hover:bg-amber-50 transition z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-content" class="p-8 md:p-12">
+                <!-- Contenu dynamique -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const recipes = [
+            {
+                id: 1,
+                title: "Poulet à la Moambe",
+                category: "classique",
+                tag: "Le Plat Sacré",
+                desc: "Une sauce onctueuse à base de noix de palme, riche en saveurs.",
+                ingredients: ["1 poulet fermier", "400g de pâte de Moambe", "2 oignons rouges", "Gingembre frais", "Ail", "Piments oiseau"],
+                steps: [
+                    "Nettoyage : Lavez le poulet au citron et découpez-le.",
+                    "Saisie : Faites dorer les morceaux dans une cocotte sans huile.",
+                    "Aromates : Ajoutez oignons, ail et gingembre hachés.",
+                    "Cuisson : Versez la moambe diluée dans l'eau tiède.",
+                    "Secret : Laissez mijoter 50 min jusqu'à la remontée d'huile rouge."
+                ]
+            },
+            {
+                id: 2,
+                title: "Liboke de Capitaine",
+                category: "classique",
+                tag: "Tradition & Vapeur",
+                desc: "Le poisson le plus tendre, cuit dans des feuilles de bananier.",
+                ingredients: ["Filets de capitaine", "Tomates fraîches", "Ciboule", "Piment", "Feuilles de bananier"],
+                steps: [
+                    "Marine : Salez et citronnez le poisson pendant 15 min.",
+                    "Feuilles : Chauffez les feuilles de bananier pour les assouplir.",
+                    "Garniture : Préparez un lit d'oignons et de tomates émincés.",
+                    "Bourse : Emballez le tout hermétiquement.",
+                    "Cuisson : Grillez à la braise ou à la vapeur (30 min)."
+                ]
+            },
+            {
+                id: 3,
+                title: "Poulet Mayo",
+                category: "classique",
+                tag: "Incontournable Brazza",
+                desc: "Un mélange chaud-froid explosif et terriblement gourmand.",
+                ingredients: ["Poulet grillé au charbon", "Mayonnaise", "Oignons rouges", "Poivron vert", "Cube de bouillon"],
+                steps: [
+                    "Découpe : Prenez le poulet grillé encore chaud et coupez-le en morceaux.",
+                    "Légumes : Émincez finement les oignons et le poivron cru.",
+                    "Mélange : Liez la mayo, les légumes et le piment dans un bol.",
+                    "Union : Mélangez le poulet chaud à la sauce froide. Servez vite !"
+                ]
+            },
+            {
+                id: 11,
+                title: "Pondu (Saka-Saka)",
+                category: "legume",
+                tag: "La Base",
+                desc: "Le légume national qui accompagne tous les festins.",
+                ingredients: ["Feuilles de manioc pilées", "Poireau", "Poisson fumé", "Huile de palme"],
+                steps: [
+                    "Ébullition : Cuisez les feuilles pilées 1h30 dans l'eau.",
+                    "Parfums : Ajoutez poireau, céleri et poisson fumé nettoyé.",
+                    "L'Or rouge : Versez l'huile de palme généreusement.",
+                    "Liaison : Laissez mijoter sans couvrir pour réduire l'eau."
+                ]
+            },
+            {
+                id: 12,
+                title: "Mfumbwa à l'Arachide",
+                category: "legume",
+                tag: "Force Forestière",
+                desc: "Des feuilles sauvages liées par la douceur de l'arachide.",
+                ingredients: ["Mfumbwa haché", "Pâte d'arachide", "Poisson fumé", "Piment"],
+                steps: [
+                    "Lavage : Nettoyez bien les feuilles séchées.",
+                    "Bouillon : Cuisez les feuilles avec le poisson fumé 45 min.",
+                    "Douceur : Diluez l'arachide et versez-la dans la marmite.",
+                    "Patience : Remuez doucement jusqu'à l'onctuosité parfaite."
+                ]
+            },
+            {
+                id: 25,
+                title: "Tangawisi (Gingembre)",
+                category: "boisson",
+                tag: "Énergie Pure",
+                desc: "Le jus qui réveille les sens et soigne le corps.",
+                ingredients: ["Gingembre frais", "Citron jaune", "Sucre de canne", "Eau minérale"],
+                steps: [
+                    "Extraction : Mixez le gingembre et pressez pour obtenir le pur jus.",
+                    "Équilibre : Ajoutez l'eau, le citron et le sucre selon votre goût.",
+                    "Frisson : Laissez reposer 2h au frais avant de déguster avec des glaçons."
+                ]
+            }
+        ];
+
+        function renderRecipes(filter = 'all') {
+            const grid = document.getElementById('recipe-grid');
+            grid.innerHTML = '';
+            
+            const filtered = filter === 'all' ? recipes : recipes.filter(r => r.category === filter);
+            
+            filtered.forEach(r => {
+                grid.innerHTML += `
+                    <div class="recipe-card bg-white rounded-2xl shadow-md border border-amber-50 overflow-hidden cursor-pointer" onclick="openModal(${r.id})">
+                        <div class="h-52 bg-amber-50 flex flex-col items-center justify-center relative">
+                            <i class="fa-solid fa-utensils text-amber-200 text-6xl"></i>
+                            <span class="absolute top-4 left-4 bg-amber-600 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tighter">${r.tag}</span>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="serif text-2xl text-amber-900 mb-2">${r.title}</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed mb-6">${r.desc}</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-amber-700 font-semibold text-sm">Voir la recette</span>
+                                <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-700">
+                                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterRecipes(cat, btn) {
+            document.querySelectorAll('.category-pill').forEach(p => {
+                p.classList.remove('active', 'bg-amber-600', 'text-white');
+                p.classList.add('text-amber-800');
+            });
+            btn.classList.add('active', 'bg-amber-600', 'text-white');
+            renderRecipes(cat);
+        }
+
+        function openModal(id) {
+            const r = recipes.find(rec => rec.id === id);
+            const content = document.getElementById('modal-content');
+            content.innerHTML = `
+                <div class="text-center mb-10">
+                    <span class="text-amber-600 font-bold tracking-widest text-xs uppercase">${r.tag}</span>
+                    <h2 class="serif text-4xl md:text-5xl text-amber-900 mt-2">${r.title}</h2>
+                    <div class="w-16 h-1 bg-amber-200 mx-auto mt-6"></div>
+                </div>
+                
+                <div class="grid md:grid-cols-5 gap-10">
+                    <div class="md:col-span-2">
+                        <h4 class="serif text-xl text-amber-800 mb-6 flex items-center">
+                            <span class="w-8 h-8 rounded-lg bg-amber-100 flex items-center justify-center mr-3 text-sm">1</span>
+                            Ingrédients
+                        </h4>
+                        <ul class="space-y-3">
+                            ${r.ingredients.map(i => `
+                                <li class="flex items-center text-gray-700 group">
+                                    <i class="fa-solid fa-circle-check text-amber-300 mr-3 text-[10px] group-hover:text-amber-500 transition"></i>
+                                    ${i}
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    <div class="md:col-span-3">
+                        <h4 class="serif text-xl text-amber-800 mb-6 flex items-center">
+                            <span class="w-8 h-8 rounded-lg bg-amber-100 flex items-center justify-center mr-3 text-sm">2</span>
+                            La Préparation
+                        </h4>
+                        <div class="space-y-6">
+                            ${r.steps.map((s, idx) => `
+                                <div class="flex gap-4">
+                                    <span class="font-serif text-2xl text-amber-100 font-bold italic">${idx+1}</span>
+                                    <p class="text-gray-600 text-sm pt-1 leading-relaxed">${s}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16 bg-amber-50 rounded-2xl p-6 text-center border border-amber-100">
+                    <p class="text-amber-900 font-medium mb-4 italic">Ceci n'est qu'un aperçu ! Retrouvez les mesures exactes dans le livre.</p>
+                    <button onclick="openPayment()" class="bg-amber-700 text-white px-8 py-3 rounded-xl font-bold hover:bg-amber-800 transition">Débloquer le PDF complet (4000 FCFA)</button>
+                </div>
+            `;
+            document.getElementById('recipe-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('recipe-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openPayment() {
+            const phoneNumber = "242068550226"; // Votre numéro mis à jour
+            const message = encodeURIComponent("Bonjour Maman Kongo, je souhaite acheter le livre de recettes complet (4000 FCFA).");
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+        }
+
+        window.onclick = function(event) {
+            let modal = document.getElementById('recipe-modal');
+            if (event.target == modal) closeModal();
+        }
+
+        // Initialisation
+        window.onload = () => renderRecipes();
+    </script>
+</body>
+</html>
